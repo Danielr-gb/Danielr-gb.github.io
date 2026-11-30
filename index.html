@@ -12,66 +12,6 @@
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     
     <style>
-        /* ESTILOS DEL PRELOADER */
-        #preloader {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: var(--color-50); /* Fondo azul claro idéntico a tu marca */
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 9999; /* Por encima de todo el contenido */
-            transition: opacity 0.6s ease, visibility 0.6s ease;
-        }
-
-        .loader-container {
-            position: relative;
-            width: 150px;
-            height: 150px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        /* Círculo giratorio (Spinner) */
-        .loader-circle {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            border: 4px solid rgba(0, 188, 212, 0.15); /* Tono suave */
-            border-top: 4px solid var(--color-500); /* Azul turquesa brillante */
-            border-radius: 50%;
-            animation: spin 1.2s linear infinite;
-        }
-
-        /* Logo en el centro con un ligero efecto respiración */
-        .loader-logo {
-            width: 85px;
-            height: auto;
-            object-fit: contain;
-            animation: pulse 1.8s ease-in-out infinite;
-        }
-
-        /* Animación de giro de 360 grados */
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        /* Animación suave para el logo */
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.06); }
-        }
-
-        /* Clase para ocultar suavemente el preloader */
-        .preloader-hidden {
-            opacity: 0;
-            visibility: hidden;
-        }
         /* PALETA DE COLORES */
         :root {
             --color-50:  #EBFFFF; /* Azul claro suave de fondo */
@@ -98,11 +38,71 @@
             scroll-behavior: smooth;
         }
 
+        html, body {
+            max-width: 100%;
+            overflow-x: clip;
+        }
+
         body {
             color: #333333;
             background-color: var(--color-50);
             line-height: 1.6;
-            overflow-x: hidden;
+        }
+
+        /* ESTILOS DEL PRELOADER */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--color-50);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        .loader-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .loader-circle {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 4px solid rgba(0, 188, 212, 0.15);
+            border-top: 4px solid var(--color-500);
+            border-radius: 50%;
+            animation: spin 1.2s linear infinite;
+        }
+
+        .loader-logo {
+            width: 85px;
+            height: auto;
+            object-fit: contain;
+            animation: pulse 1.8s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+
+        .preloader-hidden {
+            opacity: 0;
+            visibility: hidden;
         }
 
         /* HEADER & NAVBAR LUMINOSO Y CRISTALINO */
@@ -111,7 +111,8 @@
             top: 0;
             left: 0;
             width: 100%;
-            background: rgba(235, 255, 255, 0.95); /* Fondo claro translúcido */
+            max-width: 100vw;
+            background: rgba(235, 255, 255, 0.95);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
             box-shadow: 0 2px 15px rgba(6, 54, 70, 0.08);
@@ -123,12 +124,16 @@
             transition: all 0.3s ease;
         }
 
-.logo-container {
+        .logo-container {
             display: flex;
             align-items: center;
+            flex-shrink: 0;
         }
+
         .logo-container img {
-            height: 45px;
+            max-width: 160px;
+            height: auto;
+            max-height: 45px;
             object-fit: contain;
         }
 
@@ -164,15 +169,17 @@
         }
 
         /* BOTÓN MENÚ HAMBURGUESA (Oculto en PC) */
-     .menu-toggle {
+        .menu-toggle {
             display: none;
+            background: transparent;
+            border: none;
             cursor: pointer;
             font-size: 1.6rem;
             color: var(--color-950);
-            margin-left: auto; /* Fuerza al botón a irse completamente a la derecha en móviles */
+            margin-left: auto;
         }
 
-       /* HERO SLIDER CON EFECTO ZOOM Y TEXTOS CENTRADOS */
+        /* HERO SLIDER CON EFECTO ZOOM Y TEXTOS CENTRADOS */
         .hero {
             position: relative;
             height: 90vh;
@@ -188,7 +195,6 @@
             overflow: hidden;
         }
 
-        /* Capas de imágenes del slider de fondo */
         .hero-slide {
             position: absolute;
             top: 0;
@@ -208,7 +214,6 @@
             transform: scale(1.12);
         }
 
-        /* Capa oscura para contraste */
         .hero-overlay {
             position: absolute;
             top: 0;
@@ -219,7 +224,6 @@
             z-index: 2;
         }
 
-        /* Contenedor absoluto para que todos los textos ocupen el mismo lugar exacto */
         .hero-content {
             position: absolute;
             z-index: 3;
@@ -228,10 +232,9 @@
             opacity: 0;
             transform: translateY(15px);
             transition: opacity 0.8s ease, transform 0.8s ease;
-            pointer-events: none; /* Evita clics en textos ocultos */
+            pointer-events: none;
         }
 
-        /* Texto activo visible y centrado */
         .hero-content.active {
             opacity: 1;
             transform: translateY(0);
@@ -246,6 +249,8 @@
             color: #ffffff;
             text-shadow: 0 3px 12px rgba(0,0,0,0.4);
             line-height: 1.2;
+            max-width: 100%;
+            overflow-wrap: break-word;
         }
 
         .hero-content p {
@@ -254,9 +259,10 @@
             font-weight: 400;
             color: var(--color-100);
             text-shadow: 0 1px 6px rgba(0,0,0,0.4);
+            max-width: 100%;
+            overflow-wrap: break-word;
         }
 
-        /* Corrección de color para los botones dentro del slider */
         .hero-content .btn-main {
             background-color: var(--color-500);
             color: white;
@@ -272,11 +278,6 @@
 
         .hero-content .btn-main:hover {
             background-color: var(--color-400);
-            transform: translateY(-2px);
-        }
-
-        .btn-main:hover {
-            background-color: var(--color-600);
             transform: translateY(-2px);
         }
 
@@ -315,7 +316,7 @@
             font-size: 1.05rem;
         }
 
-        /* SOBRE NOSOTROS (FONDO CLARO) */
+        /* SOBRE NOSOTROS */
         .about-section {
             background-color: #ffffff;
             color: #333;
@@ -377,6 +378,62 @@
             transform: scale(1.02);
         }
 
+        /* SECCIÓN PILARES DE VALOR */
+        .pilares-section {
+            background-color: var(--color-950);
+            padding: 60px 5%;
+        }
+
+        .pilares-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .pilar-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(0, 188, 212, 0.2);
+            border-radius: 12px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+        }
+
+        .pilar-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--color-500);
+            background: rgba(0, 188, 212, 0.08);
+        }
+
+        .pilar-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 16px;
+            border-radius: 50%;
+            background: rgba(0, 188, 212, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-500);
+            font-size: 1.75rem;
+            transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+        }
+
+        .pilar-card:hover .pilar-icon {
+            background: var(--color-500);
+            color: #ffffff;
+            transform: scale(1.1);
+        }
+
+        .pilar-card h4 {
+            color: #ffffff;
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
         /* SERVICIOS */
         .services {
             background-color: var(--color-50);
@@ -384,7 +441,7 @@
 
         .services-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 30px;
         }
 
@@ -441,31 +498,199 @@
         .service-content ul li {
             margin-bottom: 5px;
         }
-/* CORRECCIÓN DE BOTONES EN TARJETAS DE SERVICIOS */
-.service-content .btn-main {
-    display: inline-block;
-    background-color: var(--color-500);
-    color: #ffffff !important; /* Fuerza el texto blanco */
-    text-decoration: none !important; /* Elimina el subrayado morado */
-    padding: 8px 18px;
-    font-size: 0.9rem;
-    font-weight: 700;
-    border-radius: 5px;
-    transition: background-color 0.3s ease, transform 0.2s ease;
-}
 
-/* Estado al pasar el cursor (hover) */
-.service-content .btn-main:hover,
-.service-content .btn-main:visited,
-.service-content .btn-main:active {
-    color: #ffffff !important; /* Mantiene el texto blanco en todo momento */
-    background-color: var(--color-600); /* Se oscurece ligeramente el fondo turquesa, no el texto */
-    transform: translateY(-2px);
-}
+        .service-content .btn-main {
+            display: inline-block;
+            background-color: var(--color-500);
+            color: #ffffff !important;
+            text-decoration: none !important;
+            padding: 8px 18px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            border-radius: 5px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .service-content .btn-main:hover,
+        .service-content .btn-main:visited,
+        .service-content .btn-main:active {
+            color: #ffffff !important;
+            background-color: var(--color-600);
+            transform: translateY(-2px);
+        }
+
+        /* SECCIÓN SUMINISTRO */
+        .suministro-section {
+            padding: 80px 5%;
+            background-color: #ffffff;
+            border-top: 1px solid rgba(0, 188, 212, 0.14);
+        }
+
+        .suministro-marquee {
+            max-width: 1200px;
+            margin: 0 auto 50px;
+            overflow: hidden;
+            border-radius: 14px;
+            box-shadow: 0 12px 28px rgba(6, 54, 70, 0.12);
+            position: relative;
+        }
+
+        .suministro-track {
+            display: flex;
+            gap: 14px;
+            width: max-content;
+            animation: deslizarIzquierda 24s linear infinite;
+        }
+
+        .suministro-marquee:hover .suministro-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes deslizarIzquierda {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(calc(-50% - 7px));
+            }
+        }
+
+        .suministro-foto {
+            flex: 0 0 280px;
+            height: 210px;
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: #e0f7fa;
+        }
+
+        .suministro-foto img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .suministro-foto:hover img {
+            transform: scale(1.08);
+        }
+
+        .suministro-marcas {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-around;
+            gap: 35px;
+            padding: 15px 10px;
+        }
+
+        .marca-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 20px;
+            border-radius: 12px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+        }
+
+        .marca-item img {
+            max-height: 68px;
+            max-width: 210px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            filter: grayscale(20%);
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+
+        .marca-item:hover {
+            transform: translateY(-5px);
+            background-color: var(--color-50);
+            box-shadow: 0 8px 20px rgba(6, 54, 70, 0.08);
+        }
+
+        .marca-item:hover img {
+            filter: grayscale(0%);
+            transform: scale(1.05);
+        }
+
+        /* BANNER DE ESTADÍSTICAS CON CONTADOR ANIMADO */
+        section.stats-banner {
+            background-color: var(--color-950);
+            color: white;
+            padding: 60px 5%;
+            margin: 0 !important;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .stat-item p {
+            font-size: 1rem;
+            color: var(--color-200);
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* SECCIÓN VIDEO DEMOSTRATIVO */
+        .video-section {
+            padding: 80px 5%;
+            background-color: #ffffff;
+            margin-top: 0;
+        }
+
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 1050px;
+            margin: 0 auto;
+        }
+
+        .video-container {
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(6, 54, 70, 0.12);
+            background-color: #000;
+            aspect-ratio: 4 / 5;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .video-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 188, 212, 0.25);
+        }
+
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
         /* CLIENTES / MARCAS */
         .clients-section {
             text-align: center;
             background: #fff;
+            border-top: 1px solid rgba(0, 188, 212, 0.15);
         }
 
         .clients-grid {
@@ -629,112 +854,45 @@
         .whatsapp-float:hover {
             transform: scale(1.15);
         }
-        /* SECCIÓN VIDEO DEMOSTRATIVO */
-    .video-section {
-            padding: 80px 5%;
-            background: linear-gradient(180deg, #ffffff 0%, #ebffff 100%);
-            margin-top: 0;
-        }
-        .videos-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr); /* 3 columnas exactas en escritorio */
-            gap: 25px;
-            max-width: 1050px;
-            margin: 0 auto;
-        }
 
-        .video-container {
-            width: 100%;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 10px 25px rgba(6, 54, 70, 0.12);
-            background-color: #000;
-            aspect-ratio: 4 /5; /* Mantiene todos los cuadros del mismo tamaño panorámico */
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .video-container:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(0, 188, 212, 0.25);
-        }
-
-        .video-container video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        /* ADAPTACIÓN RESPONSIVA PARA TABLETS Y CELULARES */
-        @media (max-width: 992px) {
-            .videos-grid {
-                grid-template-columns: repeat(2, 1fr); /* 2 columnas en tablets */
-            }
-        }
-
-        @media (max-width: 600px) {
-            .videos-grid {
-                grid-template-columns: 1fr; /* 1 columna en celulares */
-            }
-        }
-
-        /* Ajuste para pantallas móviles */
-        @media (max-width: 768px) {
-            .video-wrapper {
-                grid-template-columns: 1fr;
-                gap: 30px;
-            }
-
-            .video-container video, 
-            .video-container iframe {
-                min-height: 230px;
-            }
-        }
         @keyframes pulse-whatsapp {
             0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6); }
             70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
             100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
         }
 
-        /* DISEÑO RESPONSIVO Y MENÚ HAMBURGUESA */
-        @media (max-width: 768px) {
-            .menu-toggle {
-                display: block; /* Muestra el icono de hamburguesa en celulares */
-            }
-
-            nav ul {
-                position: absolute;
-                top: 75px;
-                left: 0;
-                width: 100%;
-                background: rgba(235, 255, 255, 0.98);
-                backdrop-filter: blur(10px);
-                flex-direction: column;
-                align-items: center;
-                gap: 20px;
-                padding: 0;
-                box-shadow: 0 10px 15px rgba(0,0,0,0.08);
-                max-height: 0;
-                overflow: hidden;
-                transition: max-height 0.4s ease-in-out, padding 0.4s ease;
-            }
-
-            /* Clase que activa el despliegue del menú hamburguesa con JS */
-            nav ul.active {
-                max-height: 350px;
-                padding: 30px 0;
-            }
-
-            .hero h1 {
-                font-size: 2.2rem;
-            }
-            .about-grid, .contact-wrapper {
-                grid-template-columns: 1fr;
-            }
-            .contact-info, .contact-form {
-                padding: 30px 20px;
-            }
+        /* BOTÓN FLOTANTE "IR ARRIBA" */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background-color: var(--color-950);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 15px rgba(6, 54, 70, 0.3);
+            z-index: 1000;
+            text-decoration: none;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
         }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--color-500);
+            transform: translateY(-3px);
+        }
+
         /* ESTILOS DE LA VENTANA MODAL */
         .modal-overlay {
             position: fixed;
@@ -742,7 +900,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(6, 54, 70, 0.7); /* Fondo oscuro semitransparente */
+            background-color: rgba(6, 54, 70, 0.7);
             backdrop-filter: blur(5px);
             display: flex;
             justify-content: center;
@@ -753,7 +911,6 @@
             transition: opacity 0.3s ease, visibility 0.3s ease;
         }
 
-        /* Clase para activar la visualización del modal con JS */
         .modal-overlay.active {
             opacity: 1;
             visibility: visible;
@@ -799,7 +956,6 @@
             margin-bottom: 10px;
         }
 
-        /* Botón de cerrar (X) */
         .modal-close {
             position: absolute;
             top: 20px;
@@ -814,79 +970,98 @@
         .modal-close:hover {
             color: var(--color-500);
         }
-        /* ESTILOS DEL BANNER DE ESTADÍSTICAS */
-        .stats-banner {
-            background-color: var(--color-950); /* Azul oscuro corporativo */
-            color: white;
-            padding: 60px 5%;
-            margin: 40px 0;
+
+        /* RESPONSIVO GENERAL */
+        @media (max-width: 992px) {
+            .videos-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
 
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 30px;
-            text-align: center;
-            max-width: 1200px;
-            margin: 0 auto;
+        @media (max-width: 900px) {
+            .pilares-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
 
-        .stat-item h3 {
-            font-size: 3rem;
-            font-weight: 800;
-            color: #ffffff;
-            margin-bottom: 10px;
-            letter-spacing: 1px;
-        }
-
-        .stat-item p {
-            font-size: 1rem;
-            color: var(--color-200);
-            text-transform: uppercase;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-        }
-
-        /* ESTILOS DEL BOTÓN FLOTANTE "IR ARRIBA" */
-        .back-to-top {
-            position: fixed;
-            bottom: 30px;
-            left: 30px; /* Ubicado en la esquina inferior izquierda para no estorbar al botón de WhatsApp */
-            background-color: var(--color-950);
-            color: white;
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 1.2rem;
-            box-shadow: 0 4px 15px rgba(6, 54, 70, 0.3);
-            z-index: 1000;
-            text-decoration: none;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s ease;
-        }
-
-        .back-to-top.show {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .back-to-top:hover {
-            background-color: var(--color-500);
-            transform: translateY(-3px);
-        }
-
-        /* RESPONSIVO PARA MÓVILES */
         @media (max-width: 768px) {
+            header {
+                padding: 12px 5%;
+            }
+
+            nav {
+                flex: 0 0 auto;
+            }
+
+            .menu-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 42px;
+                height: 42px;
+                flex-shrink: 0;
+                margin-left: auto;
+                z-index: 1002;
+            }
+
+            nav ul {
+                position: fixed;
+                top: 69px;
+                left: 0;
+                width: 100%;
+                background: rgba(235, 255, 255, 0.98);
+                backdrop-filter: blur(10px);
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+                padding: 0;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.08);
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.4s ease-in-out, padding 0.4s ease;
+                z-index: 999;
+            }
+
+            nav ul.active {
+                max-height: 360px;
+                padding: 25px 0;
+            }
+
+            .hero {
+                margin-top: 69px;
+            }
+
+            .hero-content h1 {
+                font-size: 1.85rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            section {
+                padding: 60px 6%;
+            }
+
+            .about-grid,
+            .about-features,
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info,
+            .contact-form {
+                padding: 30px 20px;
+            }
+
             .stat-item h3 {
                 font-size: 2.3rem;
             }
+
             .stats-banner {
                 padding: 40px 20px;
             }
+
             .back-to-top {
                 bottom: 20px;
                 left: 20px;
@@ -895,66 +1070,20 @@
                 font-size: 1rem;
             }
         }
-        /* SECCIÓN PILARES DE VALOR */
-        .pilares-section {
-            background-color: var(--color-950);
-            padding: 60px 5%;
-        }
 
-        .pilares-grid {
-            max-width: 1100px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 25px;
-        }
+        @media (max-width: 600px) {
+            .videos-grid {
+                grid-template-columns: 1fr;
+            }
 
-        .pilar-card {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(0, 188, 212, 0.2);
-            border-radius: 12px;
-            padding: 30px 20px;
-            text-align: center;
-            transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
-        }
+            .suministro-foto {
+                flex: 0 0 220px;
+                height: 165px;
+            }
 
-        .pilar-card:hover {
-            transform: translateY(-6px);
-            border-color: var(--color-500);
-            background: rgba(0, 188, 212, 0.08);
-        }
-
-        .pilar-icon {
-            width: 64px;
-            height: 64px;
-            margin: 0 auto 16px;
-            border-radius: 50%;
-            background: rgba(0, 188, 212, 0.12);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--color-500);
-            font-size: 1.75rem;
-            transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
-        }
-
-        .pilar-card:hover .pilar-icon {
-            background: var(--color-500);
-            color: #ffffff;
-            transform: scale(1.1);
-        }
-
-        .pilar-card h4 {
-            color: #ffffff;
-            font-size: 1.25rem;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-        }
-
-        /* RESPONSIVO */
-        @media (max-width: 900px) {
-            .pilares-grid {
-                grid-template-columns: repeat(2, 1fr);
+            .marca-item img {
+                max-height: 52px;
+                max-width: 160px;
             }
         }
 
@@ -963,151 +1092,39 @@
                 grid-template-columns: 1fr;
             }
         }
-        section.stats-banner {
-         margin: 0 !important;
-        }
-
-        /* SECCIÓN SUMINISTRO */
-        .suministro-section {
-            padding: 80px 5%;
-            background-color: #ffffff;
-            border-top: 1px solid rgba(0, 188, 212, 0.14);
-        }
-
-        /* Contenedor del movimiento hacia la izquierda */
-        .suministro-marquee {
-            max-width: 1200px;
-            margin: 0 auto 50px;
-            overflow: hidden;
-            border-radius: 14px;
-            box-shadow: 0 12px 28px rgba(6, 54, 70, 0.12);
-            position: relative;
-        }
-
-        .suministro-track {
-            display: flex;
-            gap: 14px;
-            width: max-content;
-            animation: deslizarIzquierda 24s linear infinite;
-        }
-
-        /* Pausa el movimiento si el usuario pasa el mouse para ver mejor una foto */
-        .suministro-marquee:hover .suministro-track {
-            animation-play-state: paused;
-        }
-
-        @keyframes deslizarIzquierda {
-            0% {
-                transform: translateX(0);
-            }
-            100% {
-                transform: translateX(calc(-50% - 7px));
-            }
-        }
-
-        .suministro-foto {
-            flex: 0 0 280px; /* Ancho fijo uniforme por fotografía */
-            height: 210px;
-            border-radius: 10px;
-            overflow: hidden;
-            background-color: #e0f7fa;
-        }
-
-        .suministro-foto img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.4s ease;
-        }
-
-        .suministro-foto:hover img {
-            transform: scale(1.08);
-        }
-
-        /* Logos de marcas */
-        .suministro-marcas {
-            max-width: 1000px;
-            margin: 0 auto;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-around;
-            gap: 35px;
-            padding: 15px 10px;
-        }
-
-        .marca-item {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 12px 20px;
-            border-radius: 12px;
-            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
-        }
-
-        .marca-item img {
-            max-height: 68px;
-            max-width: 210px;
-            width: auto;
-            height: auto;
-            object-fit: contain;
-            filter: grayscale(20%);
-            transition: transform 0.3s ease, filter 0.3s ease;
-        }
-
-        .marca-item:hover {
-            transform: translateY(-5px);
-            background-color: var(--color-50);
-            box-shadow: 0 8px 20px rgba(6, 54, 70, 0.08);
-        }
-
-        .marca-item:hover img {
-            filter: grayscale(0%);
-            transform: scale(1.05);
-        }
-
-        /* RESPONSIVO */
-        @media (max-width: 600px) {
-            .suministro-foto {
-                flex: 0 0 220px;
-                height: 165px;
-            }
-            .marca-item img {
-                max-height: 52px;
-                max-width: 160px;
-            }
-        }
     </style>
 </head>
 <body>
-<!-- PRELOADER CON LOGO Y CÍRCULO GIRATORIO -->
+    <!-- PRELOADER CON LOGO Y CÍRCULO GIRATORIO -->
     <div id="preloader">
         <div class="loader-container">
             <div class="loader-circle"></div>
             <img src="imagenes/logotra.png" alt="Cargando..." class="loader-logo">
         </div>
     </div>
+
     <!-- HEADER -->
     <header>
         <div class="logo-container">
             <img src="imagenes/logotra.png" alt="Más Acabados Logo">
         </div>
         <!-- Botón de Menú Hamburguesa para Móvil -->
-        <div class="menu-toggle" id="mobile-menu">
+        <button type="button" class="menu-toggle" id="mobile-menu" aria-label="Abrir menú">
             <i class="fa-solid fa-bars"></i>
-        </div>
+        </button>
         <nav>
             <ul id="nav-list">
                 <li><a href="#inicio">Inicio</a></li>
                 <li><a href="#nosotros">Nosotros</a></li>
                 <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#suministro">Suministro</a></li>
                 <li><a href="#clientes">Clientes</a></li>
                 <li><a href="#contacto" class="btn-header">Cotizar</a></li>
             </ul>
         </nav>
     </header>
-<!-- HERO SECTION CON SLIDER E IMÁGENES CON ZOOM -->
+
+    <!-- HERO SECTION CON SLIDER E IMÁGENES CON ZOOM -->
     <section id="inicio" class="hero">
         <div class="hero-overlay"></div>
         
@@ -1137,6 +1154,7 @@
             <a href="#servicios" class="btn-main">Protégete Hoy</a>
         </div>
     </section>
+
     <!-- SOBRE NOSOTROS -->
     <section id="nosotros" class="about-section">
         <div class="section-title" data-aos="fade-up">
@@ -1164,10 +1182,10 @@
             </div>
         </div>
     </section>
+
     <!-- BANNER DE PILARES DE VALOR -->
     <section class="pilares-section">
         <div class="pilares-grid">
-            <!-- 1. Servicio -->
             <div class="pilar-card" data-aos="fade-up" data-aos-delay="100">
                 <div class="pilar-icon">
                     <i class="fa-solid fa-headset"></i>
@@ -1175,7 +1193,6 @@
                 <h4>Servicio</h4>
             </div>
 
-            <!-- 2. Desempeño -->
             <div class="pilar-card" data-aos="fade-up" data-aos-delay="200">
                 <div class="pilar-icon">
                     <i class="fa-solid fa-gauge-high"></i>
@@ -1183,7 +1200,6 @@
                 <h4>Desempeño</h4>
             </div>
 
-            <!-- 3. Garantía -->
             <div class="pilar-card" data-aos="fade-up" data-aos-delay="300">
                 <div class="pilar-icon">
                     <i class="fa-solid fa-shield-halved"></i>
@@ -1191,7 +1207,6 @@
                 <h4>Garantía</h4>
             </div>
 
-            <!-- 4. Calidad -->
             <div class="pilar-card" data-aos="fade-up" data-aos-delay="400">
                 <div class="pilar-icon">
                     <i class="fa-solid fa-award"></i>
@@ -1200,6 +1215,7 @@
             </div>
         </div>
     </section>
+
     <!-- SERVICIOS -->
     <section id="servicios" class="services">
         <div class="section-title" data-aos="fade-up">
@@ -1245,8 +1261,7 @@
             <!-- Servicio 3: Lambrín WPC -->
             <div class="service-card" data-aos="fade-up" data-aos-delay="300">
                 <div class="service-img-container">
-                    <!-- Imagen de panel de madera acanalado/lambrín -->
-                     <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=600&q=80');"></div>
                 </div>
                 <div class="service-content">
                     <h3><i class="fa-solid fa-grip-lines" style="color: var(--color-500); margin-right: 8px;"></i> Lambrín WPC</h3>
@@ -1262,7 +1277,6 @@
             <!-- Servicio 4: Placa Tipo Mármol -->
             <div class="service-card" data-aos="fade-up" data-aos-delay="300">
                 <div class="service-img-container">
-                    <!-- Imagen de textura de mármol elegante -->
                     <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80');"></div>
                 </div>
                 <div class="service-content">
@@ -1279,8 +1293,7 @@
             <!-- Servicio 5: Plafón de PVC -->
             <div class="service-card" data-aos="fade-up" data-aos-delay="300">
                 <div class="service-img-container">
-                    <!-- Imagen de techo/plafón moderno con iluminación -->
-                   <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=600&q=80');"></div>
                 </div>
                 <div class="service-content">
                     <h3><i class="fa-solid fa-house" style="color: var(--color-500); margin-right: 8px;"></i> Plafón de PVC</h3>
@@ -1294,9 +1307,9 @@
             </div>
         </div>
     </section>
+
     <!-- SECCIÓN SUMINISTRO -->
     <section id="suministro" class="suministro-section">
-        <!-- Encabezado estándar con línea azul de la página -->
         <div class="section-title" data-aos="fade-up">
             <h2>Suministro</h2>
             <p>Materiales y recubrimientos de alta calidad de marcas líderes</p>
@@ -1322,7 +1335,7 @@
                     <img src="imagenes/suministro5.png" alt="Baño y piso cerámico gris" loading="lazy">
                 </div>
 
-                <!-- Grupo 2 duplicado (necesario para el bucle infinito sin cortes) -->
+                <!-- Grupo 2 duplicado -->
                 <div class="suministro-foto" aria-hidden="true">
                     <img src="imagenes/suministro1.png" alt="" loading="lazy">
                 </div>
@@ -1354,6 +1367,7 @@
             </div>
         </div>
     </section>
+
     <!-- BANNER DE ESTADÍSTICAS CON CONTADOR ANIMADO -->
     <section class="stats-banner" data-aos="fade-up">
         <div class="stats-grid">
@@ -1375,13 +1389,14 @@
             </div>
         </div>
     </section>
+
     <!-- BOTÓN FLOTANTE PARA REGRESAR ARRIBA -->
     <a href="#inicio" class="back-to-top" id="backToTopBtn" title="Volver arriba">
         <i class="fa-solid fa-arrow-up"></i>
     </a>
+
     <!-- SECCIÓN DE VIDEOS DEMOSTRATIVOS -->
     <section id="video-demo" class="video-section">
-        <!-- Título en la parte superior centrado -->
         <div class="section-title" data-aos="fade-up">
             <h2>¡Vea nuestro trabajo!</h2>
             <p>Proyectos reales y aplicaciones profesionales</p>
@@ -1396,6 +1411,7 @@
                     Tu navegador no soporta la reproducción de video.
                 </video>
             </div>
+
             <!-- Video 3 -->
             <div class="video-container" data-aos="fade-up" data-aos-delay="300">
                 <video controls poster="imagenes/videos/video3.jpg">
@@ -1435,7 +1451,9 @@
                     Tu navegador no soporta la reproducción de video.
                 </video>
             </div>
+        </div>
     </section>
+
     <!-- CLIENTES / MARCAS -->
     <section id="clientes" class="clients-section">
         <div class="section-title" data-aos="fade-up">
@@ -1451,6 +1469,7 @@
             <div class="client-logo-img"><img src="imagenes/gicsa.jpg" alt="Gicsa"></div>
         </div>
     </section>
+
     <!-- CONTACTO Y COTIZACIÓN -->
     <section id="contacto" class="contact-section">
         <div class="section-title" data-aos="fade-up">
@@ -1497,6 +1516,9 @@
                             <option value="">Selecciona una opción</option>
                             <option value="Pisos Epóxicos">Pisos Epóxicos</option>
                             <option value="Concreto Pulido">Concreto Pulido y Brillado</option>
+                            <option value="Lambrín WPC">Lambrín WPC</option>
+                            <option value="Placa Tipo Mármol">Placa Tipo Mármol</option>
+                            <option value="Plafón de PVC">Plafón de PVC</option>
                             <option value="Impermeabilización">Impermeabilización</option>
                             <option value="Pulido de Mármol/Loseta">Pulido y Mantenimiento general de pisos</option>
                         </select>
@@ -1510,6 +1532,7 @@
             </div>
         </div>
     </section>
+
     <!-- FOOTER -->
     <footer>
         <p>&copy; 2026 Más Acabados. Especialistas en pisos e impermeabilización.</p>
@@ -1517,7 +1540,8 @@
             <a href="#" id="openPrivacyModal" style="color: var(--color-300); text-decoration: underline; font-size: 0.85rem;">Aviso de Privacidad</a>
         </p>
     </footer>
-   <!-- MODAL DE AVISO DE PRIVACIDAD -->
+
+    <!-- MODAL DE AVISO DE PRIVACIDAD -->
     <div id="privacyModal" class="modal-overlay">
         <div class="modal-content">
             <span class="modal-close" id="closePrivacyModal">&times;</span>
@@ -1544,6 +1568,7 @@
             </div>
         </div>
     </div>
+
     <!-- BOTÓN WHATSAPP FLOTANTE -->
     <a href="https://wa.me/525547577232?text=Hola,%20me%20interesa%20solicitar%20una%20cotizaci%C3%B3n%20para%20sus%20servicios%20de%20acabados." class="whatsapp-float" target="_blank" title="Chatea con nosotros por WhatsApp">
         <i class="fa-brands fa-whatsapp"></i>
@@ -1561,16 +1586,17 @@
         const mobileMenu = document.getElementById('mobile-menu');
         const navList = document.getElementById('nav-list');
 
-        mobileMenu.addEventListener('click', () => {
-            navList.classList.toggle('active');
-        });
-
-        // Ocultar el menú automáticamente al hacer clic en cualquier opción del menú móvil
-        document.querySelectorAll('nav ul li a').forEach(link => {
-            link.addEventListener('click', () => {
-                navList.classList.remove('active');
+        if (mobileMenu && navList) {
+            mobileMenu.addEventListener('click', () => {
+                navList.classList.toggle('active');
             });
-        });
+
+            document.querySelectorAll('nav ul li a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navList.classList.remove('active');
+                });
+            });
+        }
 
         // Conexión del formulario con PHP
         document.getElementById('quoteForm').addEventListener('submit', function(e) {
@@ -1612,25 +1638,20 @@
         const contents = document.querySelectorAll('.hero-content');
 
         function nextSlide() {
-            // Remover clase activa de la diapositiva y texto actual
             slides[currentSlide].classList.remove('active');
             contents[currentSlide].classList.remove('active');
 
-            // Avanzar al siguiente índice
             currentSlide = (currentSlide + 1) % slides.length;
 
-            // Activar nueva diapositiva y texto
             slides[currentSlide].classList.add('active');
             contents[currentSlide].classList.add('active');
         }
 
-        // Cambiar de slide cada 5 segundos (5000 milisegundos)
         setInterval(nextSlide, 5000);
+
         // Ocultar el Preloader suavemente
         window.addEventListener('load', () => {
             const preloader = document.getElementById('preloader');
-            
-            // Mantiene el loader visible por 2.5 segundos para que luzca la animación
             setTimeout(() => {
                 preloader.classList.add('preloader-hidden');
             }, 1500);
@@ -1641,27 +1662,25 @@
         const openModalBtn = document.getElementById('openPrivacyModal');
         const closeModalBtn = document.getElementById('closePrivacyModal');
 
-        // Abrir modal al hacer clic en el enlace del pie de página
         openModalBtn.addEventListener('click', (e) => {
             e.preventDefault();
             privacyModal.classList.add('active');
-            document.body.style.overflow = 'hidden'; // Evita que la página de fondo se mueva
+            document.body.style.overflow = 'hidden';
         });
 
-        // Cerrar modal al hacer clic en la "X"
         closeModalBtn.addEventListener('click', () => {
             privacyModal.classList.remove('active');
-            document.body.style.overflow = 'auto'; // Restaura el scroll
+            document.body.style.overflow = 'auto';
         });
 
-        // Cerrar modal al hacer clic fuera del cuadro blanco (en el fondo oscuro)
         privacyModal.addEventListener('click', (e) => {
             if (e.target === privacyModal) {
                 privacyModal.classList.remove('active');
                 document.body.style.overflow = 'auto';
             }
         });
-        // 1. Mostrar u ocultar el botón "Volver arriba" al hacer scroll
+
+        // Mostrar u ocultar el botón "Volver arriba" al hacer scroll
         const backToTopBtn = document.getElementById('backToTopBtn');
 
         window.addEventListener('scroll', () => {
@@ -1672,7 +1691,7 @@
             }
         });
 
-        // 2. Animación de conteo numérico cuando el banner entra en pantalla
+        // Animación de conteo numérico cuando el banner entra en pantalla
         const counters = document.querySelectorAll('.counter');
         let animated = false;
 
@@ -1680,8 +1699,7 @@
             counters.forEach(counter => {
                 const target = +counter.getAttribute('data-target');
                 let count = 0;
-                // Velocidad del conteo (menor número = más rápido)
-                const speed = target / 20; 
+                const speed = target / 20;
 
                 const updateCount = () => {
                     count += speed;
@@ -1696,17 +1714,16 @@
             });
         }
 
-        // Usamos un observador para activar el conteo exactamente cuando el usuario llega al banner
         const statsSection = document.querySelector('.stats-banner');
         
-        const observer = new IntersectionObserver((entries, observer) => {
+        const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting && !animated) {
                     runCounters();
-                    animated = true; // Se ejecuta una sola vez para que no se reinicie al subir y bajar
+                    animated = true;
                 }
             });
-        }, { threshold: 0.4 }); // Se activa cuando el 40% del banner es visible en pantalla
+        }, { threshold: 0.4 });
 
         if (statsSection) {
             observer.observe(statsSection);
