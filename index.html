@@ -964,8 +964,120 @@
             }
         }
         section.stats-banner {
-    margin: 0 !important;
-}
+         margin: 0 !important;
+        }
+
+        /* SECCIÓN SUMINISTRO */
+        .suministro-section {
+            padding: 80px 5%;
+            background-color: #ffffff;
+            border-top: 1px solid rgba(0, 188, 212, 0.14);
+        }
+
+        /* Contenedor del movimiento hacia la izquierda */
+        .suministro-marquee {
+            max-width: 1200px;
+            margin: 0 auto 50px;
+            overflow: hidden;
+            border-radius: 14px;
+            box-shadow: 0 12px 28px rgba(6, 54, 70, 0.12);
+            position: relative;
+        }
+
+        .suministro-track {
+            display: flex;
+            gap: 14px;
+            width: max-content;
+            animation: deslizarIzquierda 24s linear infinite;
+        }
+
+        /* Pausa el movimiento si el usuario pasa el mouse para ver mejor una foto */
+        .suministro-marquee:hover .suministro-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes deslizarIzquierda {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(calc(-50% - 7px));
+            }
+        }
+
+        .suministro-foto {
+            flex: 0 0 280px; /* Ancho fijo uniforme por fotografía */
+            height: 210px;
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: #e0f7fa;
+        }
+
+        .suministro-foto img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .suministro-foto:hover img {
+            transform: scale(1.08);
+        }
+
+        /* Logos de marcas */
+        .suministro-marcas {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-around;
+            gap: 35px;
+            padding: 15px 10px;
+        }
+
+        .marca-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 20px;
+            border-radius: 12px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+        }
+
+        .marca-item img {
+            max-height: 68px;
+            max-width: 210px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            filter: grayscale(20%);
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+
+        .marca-item:hover {
+            transform: translateY(-5px);
+            background-color: var(--color-50);
+            box-shadow: 0 8px 20px rgba(6, 54, 70, 0.08);
+        }
+
+        .marca-item:hover img {
+            filter: grayscale(0%);
+            transform: scale(1.05);
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 600px) {
+            .suministro-foto {
+                flex: 0 0 220px;
+                height: 165px;
+            }
+            .marca-item img {
+                max-height: 52px;
+                max-width: 160px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -1179,6 +1291,66 @@
                     </ul>
                     <a href="pvc-nuevo.html" class="btn-main">Más información</a>
                 </div>
+            </div>
+        </div>
+    </section>
+    <!-- SECCIÓN SUMINISTRO -->
+    <section id="suministro" class="suministro-section">
+        <!-- Encabezado estándar con línea azul de la página -->
+        <div class="section-title" data-aos="fade-up">
+            <h2>Suministro</h2>
+            <p>Materiales y recubrimientos de alta calidad de marcas líderes</p>
+        </div>
+
+        <!-- Carrusel continuo hacia la izquierda -->
+        <div class="suministro-marquee" data-aos="fade-up" data-aos-delay="150">
+            <div class="suministro-track">
+                <!-- Grupo 1 de imágenes -->
+                <div class="suministro-foto">
+                    <img src="imagenes/suministro1.png" alt="Acabado en baño moderno" loading="lazy">
+                </div>
+                <div class="suministro-foto">
+                    <img src="imagenes/suministro2.png" alt="Piso tipo madera en terraza" loading="lazy">
+                </div>
+                <div class="suministro-foto">
+                    <img src="imagenes/suministro3.png" alt="Muro decorativo en sala" loading="lazy">
+                </div>
+                <div class="suministro-foto">
+                    <img src="imagenes/suministro4.png" alt="Recubrimiento en alberca y cascada" loading="lazy">
+                </div>
+                <div class="suministro-foto">
+                    <img src="imagenes/suministro5.png" alt="Baño y piso cerámico gris" loading="lazy">
+                </div>
+
+                <!-- Grupo 2 duplicado (necesario para el bucle infinito sin cortes) -->
+                <div class="suministro-foto" aria-hidden="true">
+                    <img src="imagenes/suministro1.png" alt="" loading="lazy">
+                </div>
+                <div class="suministro-foto" aria-hidden="true">
+                    <img src="imagenes/suministro2.png" alt="" loading="lazy">
+                </div>
+                <div class="suministro-foto" aria-hidden="true">
+                    <img src="imagenes/suministro3.png" alt="" loading="lazy">
+                </div>
+                <div class="suministro-foto" aria-hidden="true">
+                    <img src="imagenes/suministro4.png" alt="" loading="lazy">
+                </div>
+                <div class="suministro-foto" aria-hidden="true">
+                    <img src="imagenes/suministro5.png" alt="" loading="lazy">
+                </div>
+            </div>
+        </div>
+
+        <!-- Marcas de suministro -->
+        <div class="suministro-marcas" data-aos="fade-up" data-aos-delay="250">
+            <div class="marca-item">
+                <img src="imagenes/logocastel.jpg" alt="Castel" loading="lazy">
+            </div>
+            <div class="marca-item">
+                <img src="imagenes/logodaltile.jpg" alt="Daltile" loading="lazy">
+            </div>
+            <div class="marca-item">
+                <img src="imagenes/logovitromex.jpg" alt="Vitromex" loading="lazy">
             </div>
         </div>
     </section>
