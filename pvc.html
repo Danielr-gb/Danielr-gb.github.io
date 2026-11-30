@@ -82,6 +82,230 @@
         @media(max-width: 768px) { 
             .detail-container { grid-template-columns: 1fr; padding: 30px 20px; } 
         }
+
+        /* SECCIÓN GALERÍA CARRUSEL */
+        .service-gallery-section {
+            max-width: 1140px;
+            margin: 40px auto 80px;
+            padding: 0 5%;
+        }
+
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .gallery-header h3 {
+            color: var(--color-950);
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .gallery-header p {
+            color: #546e7a;
+            font-size: 0.95rem;
+        }
+
+        .carousel-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .carousel-track-container {
+            overflow: hidden;
+            width: 100%;
+            border-radius: 16px;
+        }
+
+        .carousel-track {
+            display: flex;
+            gap: 20px;
+            transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .carousel-slide {
+            flex: 0 0 calc(24.10% - 10.5px); /* 4 fotos visibles en escritorio */
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            aspect-ratio: 4 / 3;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(6, 54, 70, 0.1);
+            background-color: #e0f7fa;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .slide-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(6, 54, 70, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 1.6rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .carousel-slide:hover img {
+            transform: scale(1.07);
+        }
+
+        .carousel-slide:hover .slide-overlay {
+            opacity: 1;
+        }
+
+        /* Botones de navegación del carrusel */
+        .carousel-btn {
+            position: absolute;
+            z-index: 5;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: none;
+            background: #ffffff;
+            color: var(--color-950);
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(6, 54, 70, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s ease;
+        }
+
+        .carousel-btn:hover {
+            background: var(--color-500);
+            color: #ffffff;
+            transform: scale(1.08);
+        }
+
+        .prev-btn { left: -18px; }
+        .next-btn { right: -18px; }
+
+        /* Puntos indicadores */
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .carousel-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(6, 54, 70, 0.2);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-dot.active {
+            background: var(--color-500);
+            width: 26px;
+            border-radius: 6px;
+        }
+
+        /* LIGHTBOX PANTALLA COMPLETA */
+        .lightbox-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(4, 24, 32, 0.94);
+            backdrop-filter: blur(6px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .lightbox-modal.active {
+            display: flex;
+            animation: fadeInLightbox 0.25s ease;
+        }
+
+        @keyframes fadeInLightbox {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .lightbox-content {
+            max-width: 90vw;
+            max-height: 88vh;
+            text-align: center;
+        }
+
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 80vh;
+            border-radius: 10px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+            object-fit: contain;
+        }
+
+        #lightboxCaption {
+            color: #e0f7fa;
+            margin-top: 12px;
+            font-size: 1rem;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 28px;
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 2.6rem;
+            cursor: pointer;
+            line-height: 1;
+            transition: color 0.2s;
+        }
+
+        .lightbox-close:hover {
+            color: var(--color-500);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .lightbox-nav:hover {
+            background: var(--color-500);
+            border-color: var(--color-500);
+        }
+
+        .lightbox-prev { left: 25px; }
+        .lightbox-next { right: 25px; }
+
+        /* RESPONSIVO */
+        @media (max-width: 900px) {
+            .carousel-slide {
+                flex: 0 0 calc(50% - 10px); /* 2 fotos en tablet */
+            }
+        }
     </style>
 </head>
 <body>
@@ -112,7 +336,65 @@
             </div>
         </div>
     </section>
+<!-- SECCIÓN CARRUSEL DE GALERÍA DEL SERVICIO -->
+    <section class="service-gallery-section">
+        <div class="carousel-wrapper">
+            <button class="carousel-btn prev-btn" id="prevSlide" aria-label="Anterior">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
 
+            <div class="carousel-track-container">
+                <div class="carousel-track" id="carouselTrack">
+                    <!-- Foto 1 -->
+                    <div class="carousel-slide">
+                        <img src="imagenes/panel pvc/plafonpvc (1).jpg" loading="lazy">
+                        <div class="slide-overlay"><i class="fa-solid fa-expand"></i></div>
+                    </div>
+                    <!-- Foto 2 -->
+                    <div class="carousel-slide">
+                        <img src="imagenes/panel pvc/plafonpvc (2).jpg" loading="lazy">
+                        <div class="slide-overlay"><i class="fa-solid fa-expand"></i></div>
+                    </div>
+                    <!-- Foto 4 -->
+                    <div class="carousel-slide">
+                        <img src="imagenes/panel pvc/plafonpvc (3).jpg" loading="lazy">
+                        <div class="slide-overlay"><i class="fa-solid fa-expand"></i></div>
+                    </div>
+                    <!-- Foto 5 -->
+                    <div class="carousel-slide">
+                        <img src="imagenes/panel pvc/plafonpvc (4).jpg" loading="lazy">
+                        <div class="slide-overlay"><i class="fa-solid fa-expand"></i></div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="imagenes/panel pvc/plafonpvc (5).jpg" loading="lazy">
+                        <div class="slide-overlay"><i class="fa-solid fa-expand"></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="carousel-btn next-btn" id="nextSlide" aria-label="Siguiente">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+
+        <!-- Indicadores (puntos) -->
+        <div class="carousel-dots" id="carouselDots"></div>
+    </section>
+
+    <!-- MODAL LIGHTBOX (PANTALLA COMPLETA) -->
+    <div class="lightbox-modal" id="lightboxModal">
+        <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar">&times;</button>
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Anterior">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <div class="lightbox-content">
+            <img id="lightboxImg" src="" alt="Vista ampliada">
+            <p id="lightboxCaption"></p>
+        </div>
+        <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Siguiente">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+    </div>
     <!-- MODAL DE COTIZACIÓN -->
     <div id="quoteModal" class="modal-overlay">
         <div class="modal-content">
@@ -165,6 +447,111 @@
                 quoteModal.classList.remove('active');
                 document.body.style.overflow = 'auto';
             }
+        });
+
+         // CARRUSEL Y VISOR PANTALLA COMPLETA
+        const track = document.getElementById('carouselTrack');
+        const slides = Array.from(document.querySelectorAll('.carousel-slide'));
+        const prevBtn = document.getElementById('prevSlide');
+        const nextBtn = document.getElementById('nextSlide');
+        const dotsContainer = document.getElementById('carouselDots');
+
+        const lightboxModal = document.getElementById('lightboxModal');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+        const lightboxClose = document.getElementById('lightboxClose');
+        const lightboxPrev = document.getElementById('lightboxPrev');
+        const lightboxNext = document.getElementById('lightboxNext');
+
+        let currentIndex = 0;
+        let lightboxIndex = 0;
+
+        function getVisibleSlides() {
+            if (window.innerWidth <= 600) return 1;
+            if (window.innerWidth <= 900) return 2;
+            return 3;
+        }
+
+        function updateCarousel() {
+            const visible = getVisibleSlides();
+            const maxIndex = Math.max(0, slides.length - visible);
+            if (currentIndex > maxIndex) currentIndex = maxIndex;
+
+            const slideWidth = slides[0].getBoundingClientRect().width + 20; // ancho + gap
+            track.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
+
+            // Actualizar puntos
+            dotsContainer.innerHTML = '';
+            for (let i = 0; i <= maxIndex; i++) {
+                const dot = document.createElement('button');
+                dot.className = 'carousel-dot' + (i === currentIndex ? ' active' : '');
+                dot.setAttribute('aria-label', `Ir a grupo ${i + 1}`);
+                dot.addEventListener('click', () => {
+                    currentIndex = i;
+                    updateCarousel();
+                });
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        prevBtn.addEventListener('click', () => {
+            const visible = getVisibleSlides();
+            const maxIndex = Math.max(0, slides.length - visible);
+            currentIndex = currentIndex > 0 ? currentIndex - 1 : maxIndex;
+            updateCarousel();
+        });
+
+        nextBtn.addEventListener('click', () => {
+            const visible = getVisibleSlides();
+            const maxIndex = Math.max(0, slides.length - visible);
+            currentIndex = currentIndex < maxIndex ? currentIndex + 1 : 0;
+            updateCarousel();
+        });
+
+        window.addEventListener('resize', updateCarousel);
+        updateCarousel();
+
+        // Abrir foto en pantalla completa
+        function openLightbox(index) {
+            lightboxIndex = index;
+            const img = slides[lightboxIndex].querySelector('img');
+            lightboxImg.src = img.src;
+            lightboxCaption.textContent = img.alt || '';
+            lightboxModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightboxModal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        slides.forEach((slide, idx) => {
+            slide.addEventListener('click', () => openLightbox(idx));
+        });
+
+        lightboxClose.addEventListener('click', closeLightbox);
+
+        lightboxModal.addEventListener('click', (e) => {
+            if (e.target === lightboxModal) closeLightbox();
+        });
+
+        lightboxPrev.addEventListener('click', () => {
+            lightboxIndex = (lightboxIndex - 1 + slides.length) % slides.length;
+            openLightbox(lightboxIndex);
+        });
+
+        lightboxNext.addEventListener('click', () => {
+            lightboxIndex = (lightboxIndex + 1) % slides.length;
+            openLightbox(lightboxIndex);
+        });
+
+        // Navegación con teclado (Esc, flecha izquierda y derecha)
+        document.addEventListener('keydown', (e) => {
+            if (!lightboxModal.classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') lightboxPrev.click();
+            if (e.key === 'ArrowRight') lightboxNext.click();
         });
     </script>
 </body>
